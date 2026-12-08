@@ -314,7 +314,7 @@
                   {/if}
                 </div>
                 <div class="text-xs th-text-muted mt-0.5">
-                  {cameraName(evt.camera_id)} · {formatDate(evt.created_at)}{#if aiEventDurationSec(evt) !== null}<span data-testid="ai-event-duration"> · {formatLength(aiEventDurationSec(evt)!)}</span>{/if}
+                  {cameraName(evt.camera_id)} · {formatDate(evt.created_at)}{#if aiEventDurationSec(evt) !== null}<span data-testid="ai-event-duration">{' · ' + formatLength(aiEventDurationSec(evt)!)}</span>{/if}
                 </div>
               </div>
               <!-- Confidence -->
