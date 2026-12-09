@@ -26,6 +26,7 @@
 import { parseServerDate, formatMergeWindowLabel, formatFileSize, mergeDurationI18nKeys } from '$lib/format';
   import { effectiveMotion } from '$lib/motion';
   import { Clock } from 'lucide-svelte';
+  import { portal } from '$lib/actions/portal';
   import TimelineZoomControls from './TimelineZoomControls.svelte';
   import { panView, pickTickStep, tickValues, wheelZoomFactor, zoomView, type TimeView } from '$lib/timeline-zoom';
 
@@ -808,9 +809,11 @@ import { parseServerDate, formatMergeWindowLabel, formatFileSize, mergeDurationI
   </div>
 {/if}
 
-<!-- Band hover tooltip (portal to body to avoid clipping) -->
+<!-- Band hover tooltip — portalled to body: the card lifts with a transform on
+     hover, which would otherwise make these fixed tooltips card-relative. -->
 {#if hoveredBand}
   <div
+    use:portal
     class="fixed z-50 pointer-events-none px-2 py-1 rounded bg-black/85 dark:bg-white/90 text-white dark:text-black text-[11px] tabular-nums shadow-lg"
     style="left: {tooltipX}px; top: {tooltipY - 36}px; transform: translateX(-50%)"
   >
@@ -821,6 +824,7 @@ import { parseServerDate, formatMergeWindowLabel, formatFileSize, mergeDurationI
 <!-- Timelapse sample ribbon hover tooltip -->
 {#if hoveredRibbon}
   <div
+    use:portal
     class="fixed z-50 pointer-events-none px-2 py-1 rounded bg-black/85 dark:bg-white/90 text-white dark:text-black text-[11px] tabular-nums shadow-lg"
     style="left: {ribbonTooltipX}px; top: {ribbonTooltipY - 36}px; transform: translateX(-50%)"
   >
@@ -831,6 +835,7 @@ import { parseServerDate, formatMergeWindowLabel, formatFileSize, mergeDurationI
 <!-- Linked audio strip hover tooltip -->
 {#if hoveredAudio}
   <div
+    use:portal
     class="fixed z-50 pointer-events-none px-2 py-1 rounded bg-black/85 dark:bg-white/90 text-white dark:text-black text-[11px] tabular-nums shadow-lg"
     style="left: {audioTooltipX}px; top: {audioTooltipY - 36}px; transform: translateX(-50%)"
   >
@@ -841,6 +846,7 @@ import { parseServerDate, formatMergeWindowLabel, formatFileSize, mergeDurationI
 <!-- Merge strip hover tooltip -->
 {#if hoveredStrip}
   <div
+    use:portal
     class="fixed z-50 pointer-events-none px-2 py-1 rounded bg-black/85 dark:bg-white/90 text-white dark:text-black text-[11px] tabular-nums shadow-lg"
     style="left: {stripTooltipX}px; top: {stripTooltipY - 36}px; transform: translateX(-50%)"
   >
@@ -852,6 +858,7 @@ import { parseServerDate, formatMergeWindowLabel, formatFileSize, mergeDurationI
 {#if hoveredMarker}
   {@const hoveredRow = rows.find((r) => r.camera.id === hoveredMarkerCam)}
   <div
+    use:portal
     class="fixed z-50 pointer-events-none px-2 py-1 rounded bg-black/85 dark:bg-white/90 text-white dark:text-black text-[11px] shadow-lg"
     style="left: {markerTooltipX}px; top: {markerTooltipY - 36}px; transform: translateX(-50%)"
   >
